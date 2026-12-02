@@ -11,7 +11,7 @@ export const aboutData: AboutData = {
   },
   secondaryCta: { label: "Get in touch", href: "#contact" },
   photo: {
-    src: "/assets/me.jpg",
+    src: "/assets/new-photo.png",
     alt: "Portrait of Mostafa Galal El Bakri",
     caption: "Mansoura, Egypt · B.Sc. CS ’26",
   },
