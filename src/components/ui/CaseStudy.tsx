@@ -1,7 +1,7 @@
 import type { Project } from "@/types/content";
 import { workData } from "@/data/work";
 import DemoVideoButton from "./DemoVideoButton";
-import PhoneFrame from "./PhoneFrame";
+import PhoneCarousel from "./PhoneCarousel";
 import SpotlightCard from "./SpotlightCard";
 
 interface CaseStudyProps {
@@ -10,25 +10,12 @@ interface CaseStudyProps {
   reverse?: boolean;
 }
 
-const PARALLAX_ZONES = [
-  "tl",
-  "tc",
-  "tr",
-  "ml",
-  "mc",
-  "mr",
-  "bl",
-  "bc",
-  "br",
-] as const;
-
 export default function CaseStudy({
   project,
   index = 0,
   reverse = false,
 }: CaseStudyProps) {
   const screens = project.screens.slice(0, 3);
-  const count = screens.length;
   const badgeNumber = String(index + 1).padStart(2, "0");
 
   return (
@@ -122,47 +109,12 @@ export default function CaseStudy({
           )}
         </div>
 
-        <div
-          className={`phone-group ${
-            reverse ? "min-[861px]:order-1" : "min-[861px]:order-2"
-          }`}
-          data-count={count}
-          aria-label={`${project.name} ${workData.screensLabel}`}
-        >
-          {/* CSS-only 3x3 pointer parallax grid (active only on hover:hover & pointer:fine) */}
-          <div className="pg-zones" aria-hidden="true">
-            {PARALLAX_ZONES.map((zone) => (
-              <span key={zone} className={`pg-zone pg-zone-${zone}`} />
-            ))}
-          </div>
-
-          <div className="phone-group-inner">
-            {count === 0 ? (
-              <PhoneFrame
-                alt={`${project.name} — ${workData.emptyScreensText}`}
-                emptyText={workData.emptyScreensText}
-                sizes="(max-width: 860px) 180px, 232px"
-              />
-            ) : (
-              screens.map((src, idx) => (
-                <PhoneFrame
-                  key={src}
-                  src={src}
-                  alt={
-                    project.screenAlts?.[idx] ??
-                    `${project.name} ${workData.screenLabel} ${idx + 1}`
-                  }
-                  emptyText={workData.emptyScreensText}
-                  sizes={
-                    count === 3
-                      ? "(max-width: 480px) 108px, (max-width: 860px) 140px, 220px"
-                      : "(max-width: 480px) 140px, (max-width: 860px) 170px, 232px"
-                  }
-                />
-              ))
-            )}
-          </div>
-        </div>
+        <PhoneCarousel
+          projectName={project.name}
+          screens={screens}
+          screenAlts={project.screenAlts}
+          className={reverse ? "min-[861px]:order-1" : "min-[861px]:order-2"}
+        />
       </SpotlightCard>
     </div>
   );

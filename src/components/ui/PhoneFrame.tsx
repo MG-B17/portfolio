@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, useCallback, useState } from "react";
 import Image from "next/image";
 import { workData } from "@/data/work";
 
@@ -11,6 +11,7 @@ interface PhoneFrameProps {
   emptyText?: string;
   sizes?: string;
   priority?: boolean;
+  eager?: boolean;
   className?: string;
 }
 
@@ -21,11 +22,20 @@ export default function PhoneFrame({
   emptyText = workData.emptyScreensText,
   sizes = "(max-width: 860px) 150px, 232px",
   priority = false,
+  eager = false,
   className = "",
 }: PhoneFrameProps) {
   const [hasError, setHasError] = useState(false);
   const [screenRatio, setScreenRatio] = useState<number | null>(null);
   const showEmpty = !src || hasError;
+
+  const updateRatioFromImage = useCallback((img: HTMLImageElement | null) => {
+    if (!img || !img.naturalWidth || !img.naturalHeight) return;
+    const raw = img.naturalWidth / img.naturalHeight;
+    const clamped = Math.min(0.58, Math.max(0.44, raw));
+    const next = Number(clamped.toFixed(4));
+    setScreenRatio((prev) => (prev === next ? prev : next));
+  }, []);
 
   const frameStyle = screenRatio
     ? ({ "--screen-ratio": `${screenRatio}` } as CSSProperties)
@@ -62,21 +72,17 @@ export default function PhoneFrame({
             </div>
           ) : (
             <Image
+              ref={(img) => {
+                if (img?.complete) updateRatioFromImage(img);
+              }}
               src={src}
               alt={alt}
               fill
               sizes={sizes}
               priority={priority}
-              loading={priority ? undefined : "lazy"}
-              className="object-cover object-top"
-              onLoad={(e) => {
-                const img = e.currentTarget;
-                if (img.naturalWidth && img.naturalHeight) {
-                  const raw = img.naturalWidth / img.naturalHeight;
-                  const clamped = Math.min(0.58, Math.max(0.44, raw));
-                  setScreenRatio(Number(clamped.toFixed(4)));
-                }
-              }}
+              loading={priority ? undefined : eager ? "eager" : "lazy"}
+              className="object-contain object-center"
+              onLoad={(e) => updateRatioFromImage(e.currentTarget)}
               onError={() => setHasError(true)}
             />
           )}

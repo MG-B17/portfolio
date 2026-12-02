@@ -96,6 +96,10 @@ export interface WorkData {
   emptyScreensText: string;
   screensLabel: string;
   screenLabel: string;
+  prevScreenAriaLabel: string;
+  nextScreenAriaLabel: string;
+  goToScreenLabel: string;
+  screenPaginationAriaLabel: string;
   projectsPage: {
     title: string;
     description: string;

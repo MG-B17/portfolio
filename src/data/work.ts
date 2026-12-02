@@ -14,6 +14,10 @@ export const workData: WorkData = {
   emptyScreensText: "Screens coming soon",
   screensLabel: "screens",
   screenLabel: "screen",
+  prevScreenAriaLabel: "Previous screen",
+  nextScreenAriaLabel: "Next screen",
+  goToScreenLabel: "Go to screen",
+  screenPaginationAriaLabel: "Screen navigation",
   projectsPage: {
     title: "Projects · Mostafa Galal El Bakri",
     description: "All Flutter mobile apps and AI-backed projects built by Mostafa Galal El Bakri, newest first.",

@@ -9,10 +9,10 @@ export const contactData: ContactData = {
   links: [
     { label: "GitHub", href: "https://github.com/MG-B17", icon: "github" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/mostafa-galal-17-m", icon: "linkedin" },
+    { label: "Instagram", href: "https://www.instagram.com/mostafa.g.dev", icon: "instagram" },
     { label: "WhatsApp", href: "https://wa.me/201033589095", icon: "whatsapp" },
     { label: "X", href: "https://x.com/mostafagalal_17", icon: "x" },
     { label: "Facebook", href: "https://www.facebook.com/share/19xLAhuRfK/", icon: "facebook" },
-    { label: "Instagram", href: "https://www.instagram.com/mostafagalal_17?evlk=ZDR0ZXhieXY4MTMw", icon: "instagram" },
   ],
   form: {
     ariaLabel: "Contact form",
